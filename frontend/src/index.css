@@ -1,0 +1,477 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+:root,
+[data-bs-theme='light'] {
+  color-scheme: light;
+  --cc-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --cc-font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --cc-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --cc-primary: #1d4ed8;
+  --cc-primary-dark: #1e3a8a;
+  --cc-success: #059669;
+  --cc-accent: #0ea5e9;
+  --cc-bg: #f4f7fb;
+  --cc-surface: #ffffff;
+  --cc-surface-subtle: #f8fafc;
+  --cc-text: #0f172a;
+  --cc-muted: #475569;
+  --cc-border: #e2e8f0;
+  --cc-border-strong: #cbd5e1;
+
+  --cc-shadow-sm: 0 4px 14px -3px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --cc-shadow-md: 0 14px 30px -6px rgba(15, 23, 42, 0.1), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+  --cc-shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.18);
+  --cc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-bs-theme='dark'] {
+  color-scheme: dark;
+  --cc-primary: #3b82f6;
+  --cc-primary-dark: #1d4ed8;
+  --cc-success: #34d399;
+  --cc-accent: #38bdf8;
+  --cc-bg: #0b1120;
+  --cc-surface: #111827;
+  --cc-surface-subtle: #1e293b;
+  --cc-text: #f1f5f9;
+  --cc-muted: #94a3b8;
+  --cc-border: #1e293b;
+  --cc-border-strong: #334155;
+
+  --cc-shadow-sm: 0 4px 14px -3px rgba(0, 0, 0, 0.38);
+  --cc-shadow-md: 0 14px 30px -6px rgba(0, 0, 0, 0.48);
+  --cc-shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--cc-font-sans);
+  background-color: var(--cc-bg);
+  color: var(--cc-text);
+  line-height: 1.6;
+  overflow-x: clip;
+  transition: background-color 0.25s var(--cc-ease), color 0.25s var(--cc-ease);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.cc-display {
+  font-family: var(--cc-font-display);
+  letter-spacing: -0.02em;
+  color: var(--cc-text);
+}
+
+.cc-mono {
+  font-family: var(--cc-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Slim Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cc-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cc-border-strong);
+  border-radius: 999px;
+}
+
+/* Spacing Polyfills for legacy .5 utility references */
+.p-2\.5 {
+  padding: 0.65rem !important;
+}
+
+.py-2\.5 {
+  padding-top: 0.65rem !important;
+  padding-bottom: 0.65rem !important;
+}
+
+.gap-1\.5 {
+  gap: 0.375rem !important;
+}
+
+/* Animations (transform ends at 'none' so position:fixed modals are never trapped) */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ccShimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.35s var(--cc-ease) forwards;
+}
+
+.cc-skeleton {
+  background: linear-gradient(90deg, var(--cc-border) 25%, var(--cc-surface-subtle) 50%, var(--cc-border) 75%);
+  background-size: 800px 100%;
+  animation: ccShimmer 1.4s infinite linear;
+  border-radius: 0.65rem;
+}
+
+/* Surface Cards */
+.cc-card {
+  background-color: var(--cc-surface);
+  color: var(--cc-text);
+  border: 1px solid var(--cc-border);
+  border-radius: 1.05rem;
+  box-shadow: var(--cc-shadow-sm);
+  transition: transform 0.22s var(--cc-ease), box-shadow 0.22s var(--cc-ease), border-color 0.22s;
+}
+
+.cc-card-hover:hover {
+  transform: translate3d(0, -3px, 0);
+  box-shadow: var(--cc-shadow-md);
+  border-color: var(--cc-border-strong);
+}
+
+.cc-step-card {
+  background-color: var(--cc-surface-subtle);
+  color: var(--cc-text);
+  border: 1px solid var(--cc-border);
+  border-radius: 1rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.cc-step-card:hover {
+  border-color: var(--cc-primary);
+  transform: translateY(-2px);
+}
+
+/* Form Controls, Selects & Buttons (Guaranteed High Contrast in Light & Dark Modes) */
+.cc-input,
+.form-control,
+.form-select {
+  border-radius: 0.65rem;
+  border: 1px solid var(--cc-border-strong);
+  background-color: var(--cc-surface);
+  color: var(--cc-text);
+  padding: 0.62rem 0.9rem;
+  font-size: 0.925rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cc-input:focus,
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--cc-primary);
+  background-color: var(--cc-surface);
+  color: var(--cc-text);
+  box-shadow: 0 0 0 3.5px rgba(59, 130, 246, 0.16);
+  outline: none;
+}
+
+.cc-input::placeholder,
+.form-control::placeholder {
+  color: var(--cc-muted);
+  opacity: 1;
+}
+
+.cc-input:disabled,
+.cc-input[readonly],
+.form-control:disabled,
+.form-control[readonly],
+.form-select:disabled {
+  background-color: var(--cc-surface-subtle);
+  color: var(--cc-muted);
+  opacity: 0.85;
+  cursor: not-allowed;
+}
+
+/* Native <select> & <option> popup contrast fix */
+select,
+select.form-select,
+select.cc-input {
+  background-color: var(--cc-surface) !important;
+  color: var(--cc-text) !important;
+  color-scheme: light;
+}
+
+[data-bs-theme='dark'] select,
+[data-bs-theme='dark'] select.form-select,
+[data-bs-theme='dark'] select.cc-input {
+  background-color: var(--cc-surface) !important;
+  color: var(--cc-text) !important;
+  color-scheme: dark;
+}
+
+select option,
+select optgroup {
+  background-color: var(--cc-surface) !important;
+  color: var(--cc-text) !important;
+}
+
+.input-group-text.cc-addon {
+  background-color: var(--cc-surface-subtle);
+  border-color: var(--cc-border-strong);
+  color: var(--cc-muted);
+}
+
+.cc-btn-primary {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.65rem;
+  color: #ffffff !important;
+  font-weight: 600;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.925rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.cc-btn-primary:hover:not(:disabled) {
+  transform: translate3d(0, -1px, 0);
+  box-shadow: 0 8px 20px -6px rgba(29, 78, 216, 0.55);
+  color: #ffffff !important;
+}
+
+.cc-btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* High-contrast secondary/light buttons in Light & Dark modes */
+.btn-light {
+  background-color: var(--cc-surface-subtle);
+  border-color: var(--cc-border-strong);
+  color: var(--cc-text);
+  font-weight: 500;
+}
+
+.btn-light:hover,
+.btn-light:focus-visible {
+  background-color: var(--cc-border);
+  border-color: var(--cc-border-strong);
+  color: var(--cc-text);
+}
+
+[data-bs-theme='dark'] .btn-light {
+  background-color: var(--cc-surface-subtle);
+  border-color: var(--cc-border-strong);
+  color: var(--cc-text);
+}
+
+[data-bs-theme='dark'] .btn-light:hover,
+[data-bs-theme='dark'] .btn-light:focus-visible {
+  background-color: #273549;
+  color: #ffffff;
+}
+
+/* Prevent white-on-white if outline-light is rendered inside light-mode cards/modals */
+[data-bs-theme='light'] .cc-card .btn-outline-light,
+[data-bs-theme='light'] .cc-modal-card .btn-outline-light {
+  color: var(--cc-text);
+  border-color: var(--cc-border-strong);
+  background-color: var(--cc-surface-subtle);
+}
+
+[data-bs-theme='light'] .cc-card .btn-outline-light:hover,
+[data-bs-theme='light'] .cc-modal-card .btn-outline-light:hover {
+  background-color: var(--cc-border);
+  color: var(--cc-text);
+}
+
+/* Dropdown Menus */
+.dropdown-menu {
+  background-color: var(--cc-surface);
+  color: var(--cc-text);
+  border-color: var(--cc-border-strong);
+}
+
+.dropdown-item {
+  color: var(--cc-text);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: var(--cc-surface-subtle);
+  color: var(--cc-primary);
+}
+
+/* LeetCode-Style Skill Tags */
+.cc-skill-box {
+  border: 1px solid var(--cc-border-strong);
+  border-radius: 0.65rem;
+  background-color: var(--cc-surface);
+  padding: 0.42rem 0.65rem;
+  min-height: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cc-skill-box:focus-within {
+  border-color: var(--cc-primary);
+  box-shadow: 0 0 0 3.5px rgba(59, 130, 246, 0.16);
+}
+
+.cc-skill-box:has(input:disabled) {
+  background-color: var(--cc-surface-subtle);
+  opacity: 0.85;
+  cursor: not-allowed;
+}
+
+.cc-skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background-color: var(--cc-surface-subtle);
+  color: var(--cc-text);
+  border: 1px solid var(--cc-border-strong);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.cc-skill-pill:hover {
+  border-color: var(--cc-primary);
+}
+
+.cc-skill-input-bare {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--cc-text);
+  font-size: 0.9rem;
+  flex: 1 1 130px;
+  min-width: 110px;
+  padding: 0.2rem 0.25rem;
+}
+
+.cc-skill-input-bare:focus-visible {
+  outline: none;
+}
+
+/* Modal Backdrop & Dialog */
+.cc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 1080;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+
+.cc-modal-card {
+  background: var(--cc-surface);
+  color: var(--cc-text);
+  border: 1px solid var(--cc-border-strong);
+  border-radius: 1.2rem;
+  box-shadow: var(--cc-shadow-lg);
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  margin: auto;
+  animation: fadeSlideUp 0.22s var(--cc-ease) forwards;
+}
+
+/* Spacious & Aligned Table Refinement */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--cc-text);
+  --bs-table-hover-bg: var(--cc-surface-subtle);
+  --bs-table-hover-color: var(--cc-text);
+  color: var(--cc-text);
+}
+
+.table > :not(caption) > * > * {
+  padding: 0.9rem 1rem;
+  border-bottom-color: var(--cc-border);
+  vertical-align: middle;
+}
+
+.table thead th {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  color: var(--cc-muted);
+  background-color: var(--cc-surface-subtle);
+  border-bottom: 1px solid var(--cc-border-strong);
+  white-space: nowrap;
+}
+
+/* Dark Theme Compatibility Overrides for Bootstrap Utilities */
+[data-bs-theme='dark'] .bg-white {
+  background-color: var(--cc-surface) !important;
+}
+
+[data-bs-theme='dark'] .bg-light,
+[data-bs-theme='dark'] .table-light {
+  background-color: var(--cc-surface-subtle) !important;
+  color: var(--cc-text) !important;
+}
+
+[data-bs-theme='dark'] .text-dark {
+  color: var(--cc-text) !important;
+}
+
+[data-bs-theme='dark'] .list-group-item {
+  background-color: var(--cc-surface);
+  color: var(--cc-text);
+  border-color: var(--cc-border);
+}
+
+[data-bs-theme='dark'] .list-group-item-action:hover {
+  background-color: var(--cc-surface-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

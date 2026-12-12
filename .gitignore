@@ -1,0 +1,30 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/application-local.properties
+# Java / Maven
+**/target/
+*.class
+# Node / React
+**/node_modules/
+**/dist/
+**/dist-ssr/
+# Runtime uploads and data
+backend/uploads/
+uploads/
+# Logs
+*.log
+logs/
+# IDEs and operating systems
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+.DS_Store
+Thumbs.db
+# Temporary files
+*.tmp
+*.bak

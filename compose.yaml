@@ -1,0 +1,58 @@
+﻿services:
+  mysql:
+    image: mysql:8.4
+    container_name: campusconnect-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mysqladmin ping -h 127.0.0.1 -uroot -p"$${MYSQL_ROOT_PASSWORD}" --silent
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+  backend:
+    image: campusconnect-backend:1.0
+    container_name: campusconnect-backend
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: 7868
+      DB_URL: jdbc:mysql://mysql:3306/campusconnect_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+      DB_USERNAME: ${MYSQL_USER}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+
+      APP_SUPER_ADMIN_EMAIL: ${APP_SUPER_ADMIN_EMAIL}
+      APP_SUPER_ADMIN_PASSWORD: ${APP_SUPER_ADMIN_PASSWORD}
+      APP_SUPER_ADMIN_FIRST_NAME: ${APP_SUPER_ADMIN_FIRST_NAME:-Jitendra}
+      APP_SUPER_ADMIN_LAST_NAME: ${APP_SUPER_ADMIN_LAST_NAME:-Gopi}
+      APP_ADMIN_EMAIL: ${APP_ADMIN_EMAIL}
+      APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD}
+      APP_ADMIN_FIRST_NAME: ${APP_ADMIN_FIRST_NAME:-Placement}
+      APP_ADMIN_LAST_NAME: ${APP_ADMIN_LAST_NAME:-Officer}
+
+    volumes:
+      - ./backend/uploads:/app/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+  frontend:
+    image: campusconnect-frontend:1.0
+    container_name: campusconnect-frontend
+    restart: unless-stopped
+    ports:
+      - "8090:80"
+    depends_on:
+      - backend
+volumes:
+  mysql_data:
